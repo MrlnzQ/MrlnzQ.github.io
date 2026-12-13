@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr Robot — Avancement PS4 14.04 WebKit / GoldHEN</title>
+<meta name="description" content="Mr Robot suit l'avancement de la recherche WebKit et GoldHEN sur PS4 firmware 14.04 : ce qui marche, ce qui bloque, et l'état réel au 13 décembre 2026.">
+<style>
+  :root{--bg:#0b0e14;--card:#141a26;--txt:#e8ecf4;--mut:#9aa6bd;--acc:#37e08b;--warn:#ffb84d;--bad:#ff6b6b;--line:#232c40}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  main{max-width:820px;margin:0 auto;padding:28px 18px 56px}
+  .eyebrow{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+  h1{font-size:2rem;margin:.3em 0 .2em}h2{margin:1.6em 0 .5em;font-size:1.25rem}
+  .sub{color:var(--mut)} .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .ok{color:var(--acc);font-weight:700}.warn{color:var(--warn);font-weight:700}.bad{color:var(--bad);font-weight:700}
+  ul{padding-left:1.2em}li{margin:.35em 0}a{color:var(--acc)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  footer{color:var(--mut);margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:.92rem}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.82rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Mr Robot · PS4 · WebKit · GoldHEN</div>
+  <h1>Avancement PS4 14.04</h1>
+  <p class="sub">État réel de la recherche au <strong>13 décembre 2026</strong>, à partir du dépôt public
+  <a href="https://github.com/idntusemodz/14.04-Webkit-Testing">idntusemodz/14.04-Webkit-Testing</a> et de sa
+  <a href="https://github.com/idntusemodz/14.04-Webkit-Testing/tree/main/research">recherche kernel</a>.</p>
+
+  <div class="card">
+    <strong>Verdict :</strong> <span class="warn">pas encore de jailbreak 14.04 public confirmé.</span>
+    L'étape WebKit fonctionne, mais il manque la faille kernel pour charger GoldHEN.
+    Méfie-toi des vidéos qui montrent déjà GoldHEN en 14.04 sans preuve vérifiable.
+  </div>
+
+  <h2>La chaîne en 3 étapes</h2>
+  <div class="steps">
+    <div class="card"><span class="ok">1 · WebKit — OK</span><br>L'exploit navigateur (UAF, lecture/écriture arbitraire) fonctionne en 14.04, identique à la 14.02.</div>
+    <div class="card"><span class="bad">2 · Kernel — bloqué</span><br>L'escalade kernel est le problème ouvert. Sans elle, pas d'accès complet à la console.</div>
+    <div class="card"><span class="warn">3 · GoldHEN — en attente</span><br>Le payload existe en préparation, mais il ne peut pas se lancer tant que l'étape 2 n'est pas résolue.</div>
+  </div>
+
+  <h2>Ce qui a été testé</h2>
+  <ul>
+    <li><span class="bad">Mort :</span> <code>apm_clone</code> UAF — Sony a supprimé le handler en 14.04.</li>
+    <li><span class="bad">Mort :</span> race AIO « glycerin » sur <code>/dev/dce</code> — structurellement impossible.</li>
+    <li><span class="bad">Mort :</span> kqueue <code>dce</code> / <code>dipsw</code> — EINVAL pour tous les filtres.</li>
+    <li><span class="bad">Mort :</span> plusieurs ioctl <code>/dev/dce</code> déjà prouvés sans effet utile.</li>
+    <li><span class="warn">En cours :</span> sondes sur les dernières surfaces ioctl <code>/dev/dce</code> restantes, avec appel à envoyer des logs.</li>
+  </ul>
+
+  <h2>Et en 14.02 ?</h2>
+  <div class="card">
+    En <strong>14.02 ou moins</strong>, un jailbreak public existe déjà via le navigateur (Afterglow, GoldHEN 2.4b18.14),
+    à relancer après chaque redémarrage complet. Si ta console est en 14.02, <strong>ne passe pas en 14.04</strong>.
+    Si elle est déjà en 14.04, il faut attendre une sortie publique confirmée.
+  </div>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://github.com/idntusemodz/14.04-Webkit-Testing">Dépôt du projet 14.04 WebKit Testing</a></li>
+    <li><a href="https://github.com/idntusemodz/14.04-Webkit-Testing/tree/main/research">Dossier de recherche kernel</a></li>
+  </ul>
+  <p><span class="badge">Page d'information — aucun exploit n'est hébergé ici</span></p>
+
+  <footer>Mr Robot — page d'avancement PS4 14.04. Mise à jour : 13 décembre 2026.</footer>
+</main>
+</body>
+</html>
